@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usman &amp; Brothers – Paint, Sanitary &amp; Electrical</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- External CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== TOAST CONTAINER ===== -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- ===== PRINT INVOICE SECTION (HIDDEN ON SCREEN) ===== -->
+    <div id="printInvoiceSection"></div>
+
+    <!-- ===== APPLICATION HEADER ===== -->
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-store"></i> Usman &amp; Brothers
+        </div>
+        
+        <div class="search-box">
+            <input type="text" placeholder="Search premium hardware..." id="searchInput">
+            <button aria-label="Search"><i class="fas fa-search"></i></button>
+        </div>
+        
+        <div class="header-actions">
+            <!-- Theme Switcher -->
+            <button class="header-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+            
+            <!-- Cart Button -->
+            <button class="header-btn cart-btn" onclick="toggleCart()" aria-label="Open Cart">
+                <i class="fas fa-shopping-basket"></i>
+                <span class="badge" id="cartBadge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== CATEGORY NAVIGATION ===== -->
+    <nav class="category-nav" id="categoryNav">
+        <button class="category-btn active" data-category="all">
+            <i class="fas fa-border-all"></i> All
+        </button>
+        <button class="category-btn" data-category="Paint">
+            <i class="fas fa-paint-roller"></i> Paint
+        </button>
+        <button class="category-btn" data-category="Sanitary">
+            <i class="fas fa-sink"></i> Sanitary
+        </button>
+        <button class="category-btn" data-category="Electrical">
+            <i class="fas fa-plug"></i> Electrical
+        </button>
+        <button class="category-btn" data-category="Offers">
+            <i class="fas fa-percentage"></i> Offers
+        </button>
+        <button class="category-btn" data-category="wishlist" style="color: var(--danger);">
+            <i class="fas fa-heart"></i> Wishlist
+        </button>
+    </nav>
+
+    <!-- ===== HERO HERO BANNER ===== -->
+    <section class="container" style="padding-bottom: 0;">
+        <div class="hero">
+            <div class="hero-content">
+                <span class="hero-badge">Summer Collection 2026</span>
+                <h2 id="heroTitle">Elevate Your Space with Premium Hardware</h2>
+                <p id="heroDescription">Explore architectural finishes, high-coverage eco-paints, sanitary wares, and smart electrical fittings. Curated for performance and luxury aesthetics.</p>
+                <button class="hero-btn" onclick="document.getElementById('productGrid').scrollIntoView();">
+                    Browse Collection <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MAIN CONTENT CONTAINER ===== -->
+    <main class="container">
+        <div class="section-header">
+            <div class="section-title">
+                Featured Products <span id="productCount">0</span>
+            </div>
+            
+            <div class="controls-bar">
+                <label for="sortSelect" style="font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">Sort By</label>
+                <select id="sortSelect" class="sort-select">
+                    <option value="featured">Featured</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Top Rated</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Product Cards Grid -->
+        <div class="product-grid" id="productGrid">
+            <!-- Dynamic Injection via JS -->
+        </div>
+    </main>
+
+    <!-- ===== SIDEBAR CART PANEL ===== -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCartOutside(event)">
+        <div class="cart-panel" onclick="event.stopPropagation()">
+            <div class="cart-header">
+                <h3><i class="fas fa-shopping-basket"></i> Your Basket</h3>
+                <button class="close-cart" onclick="toggleCart()" aria-label="Close Cart">&times;</button>
+            </div>
+            
+            <!-- Cart Items List -->
+            <ul class="cart-items" id="cartItems">
+                <!-- Spawns dynamically -->
+            </ul>
+            
+            <!-- Total Summary & Action -->
+            <div class="cart-summary">
+                <div class="cart-total-row">
+                    <span>Subtotal</span>
+                    <span id="cartTotalPrice">$0.00</span>
+                </div>
+                <button class="checkout-btn" onclick="openCheckoutModal()">
+                    <i class="fas fa-lock"></i> Checkout Securely
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== PRODUCT DETAIL / CHECKOUT MODAL OVERLAY ===== -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+        <!-- Holds details panel or checkout form dynamically -->
+    </div>
+
+    <!-- ===== APPLICATION FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-logo">
+            <i class="fas fa-store"></i> Usman &amp; Brothers Hardware &amp; Design
+        </div>
+        <p>Premium home fittings, paint, sanitary wares, and electrical hardware.</p>
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Support Hub</a>
+            <a href="#">Shipping Details</a>
+            <a href="#">Privacy Agreement</a>
+        </div>
+        <div>
+            &copy; 2026 Usman &amp; Brothers. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- External Javascript Logic -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script>
+        window.SUPABASE_URL = 'https://aiarkuuueswxhpzepwra.supabase.co';
+        window.SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpYXJrdXV1ZXN3eGhwemVwd3JhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM1NjYzNDgsImV4cCI6MjA5OTE0MjM0OH0.sS_PjoaNC6QxtFjDphjTZlmesme8OCGLNs8PDHJ9emo';
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

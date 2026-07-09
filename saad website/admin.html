@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Usman & Brothers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-sliders-h"></i> Admin Panel
+        </div>
+        <div class="header-actions">
+            <a class="header-btn" href="index.html" aria-label="Back to Store">
+                <i class="fas fa-store"></i>
+            </a>
+            <button class="header-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <section class="container admin-shell" id="adminDashboard">
+        <div id="adminLoginPanel" class="admin-login-panel">
+            <div class="admin-login-card">
+                <h3>Admin Access</h3>
+                <p>Only authorized users can open this dashboard.</p>
+                <input type="password" id="adminPasswordInput" placeholder="Enter admin password">
+                <button class="save-btn" onclick="unlockAdminPanel()">Open Dashboard</button>
+            </div>
+        </div>
+
+        <div id="adminProtectedContent" style="display: none;">
+            <div class="admin-dashboard">
+                <div class="admin-header">
+                    <div>
+                        <span class="hero-badge">Admin Control</span>
+                        <h3>Manage store content locally</h3>
+                        <p>Update your site title, hero message, products, descriptions, and images from this dedicated control panel.</p>
+                    </div>
+                    <div class="admin-form-actions">
+                        <button class="secondary-btn" onclick="clearAdminCatalog()">Remove All Products</button>
+                        <a class="close-admin-btn" href="index.html">Back to Store</a>
+                    </div>
+                </div>
+
+                <div class="admin-section">
+                    <div class="admin-card">
+                        <h4>Site Settings</h4>
+                        <div class="admin-form-grid">
+                            <label>
+                                <span>Store title</span>
+                                <input type="text" id="siteTitleInput" placeholder="Usman & Brothers">
+                            </label>
+                            <label>
+                                <span>Hero description</span>
+                                <textarea id="siteDescriptionInput" rows="4" placeholder="Describe your latest collection"></textarea>
+                            </label>
+                        </div>
+                        <button class="save-btn" onclick="saveSiteSettings()">Save Site Settings</button>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="admin-card-head">
+                            <div>
+                                <h4>Product Editor</h4>
+                                <p>Create or update catalog items locally.</p>
+                            </div>
+                            <button class="secondary-btn" onclick="resetAdminForm()">New Product</button>
+                        </div>
+
+                        <form id="productAdminForm" onsubmit="handleAdminSubmit(event)">
+                            <input type="hidden" id="productIdInput" value="">
+                            <div class="admin-form-grid">
+                                <label>
+                                    <span>Product title</span>
+                                    <input type="text" id="productNameInput" required placeholder="Premium Interior Emulsion">
+                                </label>
+                                <label>
+                                    <span>Category</span>
+                                    <input type="text" id="productCategoryInput" required placeholder="Paint">
+                                </label>
+                                <label>
+                                    <span>Price (PKR)</span>
+                                    <input type="number" id="productPriceInput" step="1" min="0" required placeholder="4599">
+                                </label>
+                                <label>
+                                    <span>Old price (PKR)</span>
+                                    <input type="number" id="productOldPriceInput" step="1" min="0" placeholder="5500">
+                                </label>
+                                <label>
+                                    <span>Stock</span>
+                                    <input type="number" id="productStockInput" min="0" required placeholder="15">
+                                </label>
+                                <label>
+                                    <span>Image</span>
+                                    <div class="image-paste-zone" id="productImagePasteZone" tabindex="0" role="button" aria-label="Paste image">
+                                        <i class="fas fa-paste"></i>
+                                        <p>Press Ctrl + V to paste an image</p>
+                                        <small>Images are stored locally in this browser</small>
+                                    </div>
+                                </label>
+                                <label>
+                                    <span>Choose image</span>
+                                    <input type="file" id="productImagesInput" accept="image/*" multiple>
+                                </label>
+                            </div>
+                            <label>
+                                <span>Description</span>
+                                <textarea id="productDescriptionInput" rows="4" required placeholder="Describe this product and its benefits"></textarea>
+                            </label>
+
+                            <div class="admin-image-preview" id="adminImagePreview"></div>
+
+                            <div class="admin-form-actions">
+                                <button type="submit" class="save-btn">Save Product</button>
+                                <button type="button" class="secondary-btn" onclick="resetAdminForm()">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <div class="admin-card-head">
+                        <div>
+                            <h4>Catalog Items</h4>
+                            <p>Manage your current products from this list.</p>
+                        </div>
+                    </div>
+                    <div class="admin-product-list" id="adminProductList"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script>
+        window.SUPABASE_URL = 'https://aiarkuuueswxhpzepwra.supabase.co';
+        window.SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpYXJrdXV1ZXN3eGhwemVwd3JhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM1NjYzNDgsImV4cCI6MjA5OTE0MjM0OH0.sS_PjoaNC6QxtFjDphjTZlmesme8OCGLNs8PDHJ9emo';
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
